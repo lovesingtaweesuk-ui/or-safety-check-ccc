@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OR Safety Check – CCC | CCC Surgical safety checklist (FM-ORU-005-01)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        chula: {
+                            950: '#001A33',
+                            900: '#003366', // Royal Blue / Navy
+                            800: '#00478F',
+                            700: '#025EB8',
+                            100: '#E6F0FA',
+                            50: '#F2F7FC',
+                        },
+                        tealmed: {
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            50: '#F0FDFA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .tab-active {
+            background-color: #003366;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.25);
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+        }
+        .tab-inactive:hover {
+            background-color: #F8FAFC;
+            border-color: #94A3B8;
+        }
+        /* Custom Radio Pill Styling */
+        .pill-radio:checked + span {
+            background-color: #003366;
+            color: white;
+            border-color: #003366;
+            font-weight: 600;
+        }
+        .pill-radio-danger:checked + span {
+            background-color: #DC2626;
+            color: white;
+            border-color: #DC2626;
+            font-weight: 600;
+        }
+        .pill-radio-safe:checked + span {
+            background-color: #0D9488;
+            color: white;
+            border-color: #0D9488;
+            font-weight: 600;
+        }
+        /* Print Styles for Official Form FM-ORU-005-01 */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 10pt !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-sheet {
+                display: block !important;
+                width: 100% !important;
+            }
+            @page {
+                size: A4 landscape;
+                margin: 8mm;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER (SCREEN VIEW) ==================== -->
+    <header class="bg-gradient-to-r from-chula-950 via-chula-900 to-chula-800 text-white shadow-lg sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Left: Chulabhorn Emblem & Form Title -->
+                <div class="flex items-center gap-3.5">
+                    <!-- Hospital Emblem SVG -->
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 backdrop-blur flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-8 h-8 text-amber-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6L36 18H28L32 6Z" fill="currentColor"/>
+                            <path d="M32 16C24 16 18 22 18 30C18 40 32 54 32 54C32 54 46 40 46 30C46 22 40 16 32 16Z" stroke="currentColor" stroke-width="3" fill="rgba(255,255,255,0.1)"/>
+                            <path d="M32 24V38M25 31H39" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-semibold tracking-wide bg-amber-400/20 text-amber-200 border border-amber-300/30 px-2.5 py-0.5 rounded-full">
+                                โรงพยาบาลจุฬาภรณ์
+                            </span>
+                            <span class="text-xs font-mono bg-white/10 text-sky-200 px-2 py-0.5 rounded">
+                                FM-ORU-005-01 (25/07/2567)
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+                            CCC Surgical safety checklist <span class="text-sky-300 font-normal text-sm sm:text-base">| ระบบตรวจสอบความปลอดภัยในการผ่าตัดอัจฉริยะ</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Right: Live Clock & Utility Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-chula-950/70 border border-white/15 px-3 py-1.5 rounded-xl text-right hidden sm:block">
+                        <div id="live-date" class="text-[11px] text-sky-300">--/--/----</div>
+                        <div id="live-clock" class="text-sm font-heading font-bold text-white">--:--:-- น.</div>
+                    </div>
+
+                    <button onclick="loadDemoCase()" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-chula-950 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>โหลดเคสตัวอย่าง</span>
+                    </button>
+
+                    <button onclick="prepareAndPrint()" class="flex items-center gap-1.5 bg-tealmed-600 hover:bg-tealmed-700 text-white font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>พิมพ์แบบฟอร์ม</span>
+                    </button>
+
+                    <button onclick="openResetModal()" class="flex items-center gap-1.5 bg-white/10 hover:bg-red-600 text-white border border-white/20 font-heading font-medium text-xs sm:text-sm px-3 py-2.5 rounded-xl transition active:scale-95 cursor-pointer" title="ล้างข้อมูลทั้งหมด">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden md:inline">ล้างข้อมูล</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 text-red-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 class="text-lg font-bold font-heading text-slate-800">ยืนยันการล้างข้อมูลทั้งหมด?</h3>
+            </div>
+            <p class="text-slate-600 text-sm mb-6">ข้อมูลสติ๊กเกอร์คนไข้ รายการตรวจสอบ Sign in, Time out, Sign out และผลวิเคราะห์ AI จะถูกรีเซ็ตทั้งหมด</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">ยกเลิก</button>
+                <button onclick="executeReset()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 shadow transition cursor-pointer">ยืนยันล้างข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN INTERACTIVE WORKSPACE ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5 no-print">
+
+        <!-- PERSISTENT REAL-TIME SMART GUARDRAIL ALERTS BANNER -->
+        <div id="smart-alerts-bar" class="hidden space-y-2">
+            <!-- Dynamically populated critical alerts (Allergy, Blood loss, Count mismatch, etc.) -->
+        </div>
+
+        <!-- PATIENT STICKER / IDENTIFICATION CARD (สติ๊กเกอร์ชื่อคนไข้) -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-dashed border-chula-700/40 p-4 sm:p-5 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-chula-900 text-white font-heading font-semibold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-id-card-clip text-sky-300"></i>
+                        สติ๊กเกอร์ชื่อคนไข้ (Patient Identification)
+                    </span>
+                    <span class="text-xs text-slate-500 hidden md:inline">ระบุข้อมูลผู้ป่วยเพื่อเชื่อมโยงกับทุกขั้นตอนการผ่าตัด</span>
+                </div>
+                <!-- Overall Progress Pill -->
+                <div class="flex items-center gap-3">
+                    <div class="text-xs font-semibold text-slate-600">
+                        ความสมบูรณ์แบบฟอร์ม: <span id="progress-text" class="text-chula-900 font-bold text-sm">0%</span>
+                    </div>
+                    <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-tealmed-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">HN <span class="text-red-500">*</span></label>
+                    <input type="text" id="pt-hn" oninput="syncState()" placeholder="เช่น 69-018492" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-chula-900 focus:ring-2 focus:ring-chula-700 focus:border-chula-700 outline-none bg-chula-50/40">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">ชื่อ-สกุลผู้ป่วย (Patient Name) <span class="text-red-500">*</span></label>
+                    <input type="text" id="pt-name" oninput="syncState()" placeholder="เช่น นางสมหญิง รักษ์สุขภาพ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-chula-700 focus:border-chula-700 outline-none bg-chula-50/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">อายุ / เพศ</label>
+                    <input type="text" id="pt-age" oninput="syncState()" placeholder="เช่น 58 ปี / หญิง" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-chula-700 focus:border-chula-700 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">ห้องผ่าตัด (OR) / วันที่</label>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="pt-or" oninput="syncState()" placeholder="OR 3" class="w-1/3 rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-semibold text-center focus:ring-2 focus:ring-chula-700 outline-none">
+                        <input type="date" id="pt-date" oninput="syncState()" class="w-2/3 rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:ring-2 focus:ring-chula-700 outline-none">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-STEP NAVIGATION TABS -->
+        <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button onclick="switchTab('signin')" id="tab-btn-signin" class="tab-active rounded-2xl p-3.5 text-left transition-all cursor-pointer flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider opacity-80 font-semibold">ขั้นตอนที่ 1</div>
+                    <div class="font-heading font-bold text-sm sm:text-base">Sign in</div>
+                    <div class="text-xs opacity-90 truncate">ก่อนการให้ยาระงับความรู้สึก</div>
+                </div>
+                <span id="badge-signin" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/20">0/9</span>
+            </button>
+
+            <button onclick="switchTab('timeout')" id="tab-btn-timeout" class="tab-inactive rounded-2xl p-3.5 text-left transition-all cursor-pointer flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">ขั้นตอนที่ 2</div>
+                    <div class="font-heading font-bold text-sm sm:text-base">Time out</div>
+                    <div class="text-xs text-slate-500 truncate">ก่อนลงมีดผ่าตัด</div>
+                </div>
+                <span id="badge-timeout" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0/9</span>
+            </button>
+
+            <button onclick="switchTab('signout')" id="tab-btn-signout" class="tab-inactive rounded-2xl p-3.5 text-left transition-all cursor-pointer flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">ขั้นตอนที่ 3</div>
+                    <div class="font-heading font-bold text-sm sm:text-base">Sign out</div>
+                    <div class="text-xs text-slate-500 truncate">ก่อนผู้ป่วยออกจากห้องผ่าตัด</div>
+                </div>
+                <span id="badge-signout" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0/6</span>
+            </button>
+
+            <button onclick="switchTab('ai')" id="tab-btn-ai" class="tab-inactive rounded-2xl p-3.5 text-left transition-all cursor-pointer flex items-center justify-between border-tealmed-600/40">
+                <div>
+                    <div class="text-[11px] uppercase tracking-wider text-tealmed-600 font-bold">Smart Assistant</div>
+                    <div class="font-heading font-bold text-sm sm:text-base text-chula-900">AI Risk & Report</div>
+                    <div class="text-xs text-slate-500 truncate">วิเคราะห์ความเสี่ยง & ส่งต่อ</div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-tealmed-50 text-tealmed-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: SIGN IN ==================== -->
+        <section id="panel-signin" class="space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-chula-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-lg">Sign in (ก่อนการให้ยาระงับความรู้สึก)</h2>
+                        <p class="text-xs text-sky-200">ตรวจสอบความถูกต้องของข้อมูลผู้ป่วย ตำแหน่งผ่าตัด ประวัติแพ้ยา และความเสี่ยงก่อนเริ่มให้ยาระงับความรู้สึก</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-100 text-xs font-semibold">
+                        OR N. + Anes ตรวจเช็คร่วมกัน
+                    </span>
+                </div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left Column: OR N. + Anes ตรวจเช็คร่วมกัน -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-user-nurse text-tealmed-600"></i>
+                            <span>ส่วนที่ 1: OR N. + Anes ตรวจเช็คร่วมกัน</span>
+                        </div>
+
+                        <!-- 1.1 Patient identification -->
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" id="si-patient-id" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 focus:ring-chula-700 cursor-pointer">
+                            <div>
+                                <div class="font-semibold text-slate-800 text-sm sm:text-base">Patient identification</div>
+                                <div class="text-xs text-slate-500">ตรวจสอบ ชื่อ-สกุล, HN., ป้ายข้อมือ, แฟ้มข้อมูลผู้ป่วย และการผ่าตัด ถูกต้องตรงกัน</div>
+                            </div>
+                        </label>
+
+                        <!-- 1.2 แผนการผ่าตัด ตรงกับใบยินยอมผ่าตัด -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-consent-match" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 focus:ring-chula-700 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm sm:text-base">แผนการผ่าตัด ตรงกับใบยินยอมผ่าตัด</span>
+                            </label>
+                            <div class="pl-8">
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">ระบุหัตถการ / การผ่าตัด:</label>
+                                <input type="text" id="si-procedure-name" oninput="syncState()" placeholder="ระบุชื่อการผ่าตัดตามใบยินยอม..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-chula-700 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 1.3 การ mark ตำแหน่งของการผ่าตัด -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-site-mark-check" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 focus:ring-chula-700 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm sm:text-base">การ mark ตำแหน่งของการผ่าตัด</span>
+                            </label>
+                            <div class="pl-8 flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-site-mark" value="Lt." onchange="syncState()" class="sr-only pill-radio">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm text-slate-700 transition">Lt. (ซ้าย)</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-site-mark" value="Rt." onchange="syncState()" class="sr-only pill-radio">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm text-slate-700 transition">Rt. (ขวา)</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-site-mark" value="No mark" onchange="syncState()" class="sr-only pill-radio">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm text-slate-700 transition">No mark</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 1.4 ประวัติการแพ้ -->
+                        <div id="allergy-box" class="p-3.5 rounded-xl border border-slate-200 space-y-2.5 transition-colors">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-allergy-check" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 focus:ring-chula-700 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm sm:text-base">ประวัติการแพ้ (ยา / อาหาร / สารทึบรังสี / Latex)</span>
+                            </label>
+                            <div class="pl-8 flex flex-wrap items-center gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-allergy" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm text-slate-700 transition">ไม่มี</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-allergy" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm text-slate-700 transition">มี (ระบุ)</span>
+                                </label>
+                            </div>
+                            <div id="si-allergy-detail-wrap" class="pl-8 hidden">
+                                <input type="text" id="si-allergy-detail" oninput="syncState()" placeholder="ระบุชื่อยา/สิ่งที่แพ้ และอาการแพ้..." class="w-full rounded-xl border-2 border-red-400 bg-red-50 px-3 py-2 text-sm font-semibold text-red-900 placeholder-red-400 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 1.5 การจัดท่าในการผ่าตัด -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-position-check" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 focus:ring-chula-700 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm sm:text-base">การจัดท่าในการผ่าตัด</span>
+                            </label>
+                            <div class="pl-8">
+                                <input type="text" id="si-position-detail" oninput="syncState()" placeholder="ระบุท่าผ่าตัด เช่น Supine, Lithotomy, Lateral decubitus..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-chula-700 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: การประเมินความเสี่ยง & Antibiotic Prophylaxis -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-heart-pulse text-red-600"></i>
+                            <span>ส่วนที่ 2: การประเมินความเสี่ยงและการให้ยาต้านจุลชีพ</span>
+                        </div>
+
+                        <!-- 2.1 ความเสี่ยงต่อการเสียเลือด > 500 ml -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-bloodloss-check" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm">ความเสี่ยงต่อการเสียเลือด &gt; 500 ml</span>
+                            </label>
+                            <div class="flex gap-2 pl-8 sm:pl-0">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-bloodloss" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">มี</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-bloodloss" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">ไม่มี</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2.2 ความเสี่ยงต่อภาวะ hypothermia -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-hypothermia-check" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm">ความเสี่ยงต่อภาวะ hypothermia</span>
+                            </label>
+                            <div class="flex gap-2 pl-8 sm:pl-0">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-hypothermia" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">มี</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-hypothermia" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">ไม่มี</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2.3 ความเสี่ยงต่อภาวะ thromboembolism -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="si-vte-check" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm">ความเสี่ยงต่อภาวะ thromboembolism</span>
+                            </label>
+                            <div class="flex gap-2 pl-8 sm:pl-0">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-vte" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">มี</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="si-vte" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 text-xs sm:text-sm">ไม่มี</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2.4 Antibiotic Prophylaxis ใน 30 นาทีก่อนการผ่าตัด -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="si-abx-check" onchange="syncState()" class="mt-0.5 w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                    <span class="font-semibold text-slate-800 text-sm">มีการให้ Antibiotic Prophylaxis ใน 30 นาทีก่อนการผ่าตัด</span>
+                                </label>
+                                <div class="flex gap-2 pl-8 sm:pl-0 shrink-0">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="si-abx" value="มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                        <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">มี</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="si-abx" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio">
+                                        <span class="inline-block px-3.5 py-1 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">ไม่มี</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- รายละเอียดการให้ยา Antibiotic Prophylaxis -->
+                            <div class="pl-0 sm:pl-8 space-y-2.5 pt-1 border-t border-slate-200/80">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อยา (Antibiotic)</label>
+                                        <input type="text" id="si-abx-name" oninput="syncState()" placeholder="เช่น Cefazolin 2 g IV" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">เวลาให้ยา (น.)</label>
+                                        <input type="time" id="si-abx-time" oninput="calculateNextDose(); syncState();" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">ผู้ให้ยา (คนที่ 1)</label>
+                                        <input type="text" id="si-abx-giver1" oninput="syncState()" placeholder="ระบุชื่อผู้ให้..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">ผู้ตรวจสอบ/ผู้ให้ (คนที่ 2)</label>
+                                        <input type="text" id="si-abx-giver2" oninput="syncState()" placeholder="ระบุชื่อผู้ตรวจสอบ..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                                    </div>
+                                </div>
+
+                                <!-- ภาวะแทรกซ้อนหลังการให้ยา -->
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    <span class="text-xs font-semibold text-slate-700">ภาวะแทรกซ้อนหลังการให้ยา:</span>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="si-abx-comp" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 bg-white text-xs">ไม่มี</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="si-abx-comp" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 bg-white text-xs">มี (ระบุ)</span>
+                                    </label>
+                                    <input type="text" id="si-abx-comp-detail" oninput="syncState()" placeholder="ระบุอาการแทรกซ้อน (ถ้ามี)..." class="flex-1 min-w-[160px] rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs outline-none">
+                                </div>
+                            </div>
+
+                            <!-- 2.5 หรือ / มีการให้ยา Antibiotic ตามเวลา -->
+                            <div class="pt-3 border-t border-slate-200 space-y-2">
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="si-abx-scheduled-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="text-xs sm:text-sm font-semibold text-slate-800">หรือ / มีการให้ยา Antibiotic ตามเวลา (Scheduled Dose)</span>
+                                </label>
+                                <div class="pl-6 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                                    <div class="sm:col-span-5">
+                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">ชื่อยา</label>
+                                        <input type="text" id="si-abx-sched-name" oninput="syncState()" placeholder="ระบุชื่อยา..." class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm outline-none">
+                                    </div>
+                                    <div class="sm:col-span-3">
+                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">ทุกๆ q (hrs.)</label>
+                                        <input type="number" id="si-abx-q-hrs" min="1" max="48" oninput="calculateNextDose(); syncState();" placeholder="เช่น 4 หรือ 8" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm outline-none">
+                                    </div>
+                                    <div class="sm:col-span-4">
+                                        <label class="block text-[11px] font-semibold text-tealmed-700 mb-1">Next dose เวลา (น.)</label>
+                                        <input type="time" id="si-abx-next-dose" oninput="syncState()" class="w-full rounded-xl border border-tealmed-600/50 bg-tealmed-50 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-tealmed-700 outline-none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-between items-center">
+                    <span class="text-xs text-slate-500">ตรวจสอบครบถ้วนแล้วกดไปขั้นตอนถัดไป</span>
+                    <button onclick="switchTab('timeout')" class="bg-chula-900 hover:bg-chula-800 text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow flex items-center gap-2 transition cursor-pointer">
+                        <span>ถัดไป: Time out (ก่อนลงมีดผ่าตัด)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: TIME OUT ==================== -->
+        <section id="panel-timeout" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-chula-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-lg">Time out (ก่อนลงมีดผ่าตัด)</h2>
+                        <p class="text-xs text-sky-200">หยุดพักชั่วครู่ก่อนลงมีดผ่าตัด เพื่อยืนยันความถูกต้องร่วมกันทั้งทีมผ่าตัด ทีมวิสัญญี และทีมพยาบาล</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold">
+                        Cir N. ตรวจเช็ค & นำทำ Time Out
+                    </span>
+                </div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left Column: Cir N. ตรวจเช็ค -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-users-viewfinder text-chula-700"></i>
+                            <span>ส่วนที่ 1: Cir N. ตรวจเช็คความพร้อมทีม</span>
+                        </div>
+
+                        <!-- 2.1 สมาชิกทีมขานชื่อและหน้าที่ -->
+                        <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" id="to-team-intro" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 cursor-pointer">
+                            <div>
+                                <div class="font-semibold text-slate-800 text-sm sm:text-base">สมาชิกทีมผ่าตัด, ทีมวิสัญญี และทีมพยาบาล มีความพร้อมในการทำ time out</div>
+                                <div class="text-xs text-slate-500 mt-0.5">ทุกคนในทีมการผ่าตัดขานชื่อ และหน้าที่ของตนเองครบถ้วน</div>
+                            </div>
+                        </label>
+
+                        <!-- 2.2 Cir N. ขานชื่อผู้ป่วย การผ่าตัด และท่า -->
+                        <div class="p-4 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="to-cir-announce" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <div>
+                                    <div class="font-semibold text-slate-800 text-sm sm:text-base">Cir N. ขานชื่อผู้ป่วย การผ่าตัดที่วางแผนไว้ และท่าในการผ่าตัด</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">ยืนยันตรงกันกับข้อมูลในขั้นตอน Sign in</div>
+                                </div>
+                            </label>
+                            <!-- Live Reference Box from Sign In -->
+                            <div class="ml-8 p-3 rounded-xl bg-chula-50 border border-chula-100 text-xs space-y-1 text-slate-700">
+                                <div><span class="font-bold text-chula-900">ผู้ป่วย:</span> <span id="ref-to-patient">ยังไม่ระบุ</span></div>
+                                <div><span class="font-bold text-chula-900">การผ่าตัด:</span> <span id="ref-to-proc">ยังไม่ระบุ</span> (<span class="font-bold text-tealmed-700" id="ref-to-mark">Mark: -</span>)</div>
+                                <div><span class="font-bold text-chula-900">ท่าผ่าตัด:</span> <span id="ref-to-pos">ยังไม่ระบุ</span></div>
+                            </div>
+                        </div>
+
+                        <!-- 2.3 Antibiotic prophylaxis ใน 30 นาที -->
+                        <div class="p-4 rounded-xl border border-slate-200 space-y-2.5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="to-abx-confirm-check" onchange="syncState()" class="mt-1 w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <span class="font-semibold text-slate-800 text-sm sm:text-base">มีการให้ Antibiotic prophylaxis ใน 30 นาที ก่อนการผ่าตัด หรือได้ยา Antibiotic ตามเวลา</span>
+                            </label>
+                            <div class="pl-8 flex flex-wrap items-center gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="to-abx-confirm" value="ใช่" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm">ใช่</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="to-abx-confirm" value="ไม่ใช่" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm">ไม่ใช่</span>
+                                </label>
+                                <span id="to-abx-crosscheck-hint" class="text-xs text-slate-500"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: แต่ละทีมแจ้งข้อมูลที่คาดการณ์ไว้ -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-comments text-tealmed-600"></i>
+                            <span>ส่วนที่ 2: แต่ละทีมแจ้งข้อมูลที่คาดการณ์ไว้</span>
+                        </div>
+
+                        <!-- ทีมผ่าตัด -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+                            <div class="font-heading font-bold text-sm text-chula-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-chula-900"></span>
+                                <span>ทีมผ่าตัด (Surgical Team)</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <label class="flex items-center gap-2 cursor-pointer mb-1.5">
+                                        <input type="checkbox" id="to-surg-ebl-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                        <span class="text-xs font-bold text-slate-700">ปริมาณการเสียเลือดคาดการณ์</span>
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="number" id="to-surg-ebl" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold text-right outline-none focus:ring-2 focus:ring-chula-700">
+                                        <span class="text-xs font-bold text-slate-500">ml.</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                    <label class="flex items-center gap-2 cursor-pointer mb-1.5">
+                                        <input type="checkbox" id="to-surg-dur-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                        <span class="text-xs font-bold text-slate-700">ระยะเวลาการผ่าตัดคาดการณ์</span>
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="number" step="0.5" id="to-surg-dur" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold text-right outline-none focus:ring-2 focus:ring-chula-700">
+                                        <span class="text-xs font-bold text-slate-500">ชม.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <label class="flex items-center gap-2 cursor-pointer mb-1.5">
+                                    <input type="checkbox" id="to-surg-special-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="text-xs font-bold text-slate-700">สิ่งที่ต้องการให้ทีมดูแลเป็นพิเศษ</span>
+                                </label>
+                                <input type="text" id="to-surg-special" oninput="syncState()" placeholder="ระบุข้อควรระวังหรืออุปกรณ์พิเศษของทีมผ่าตัด..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                            </div>
+                        </div>
+
+                        <!-- ทีมวิสัญญี แจ้ง -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                            <div class="font-heading font-bold text-sm text-tealmed-700 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-tealmed-600"></span>
+                                <span>ทีมวิสัญญี แจ้ง (Anesthesia Team)</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <label class="flex items-center gap-2 cursor-pointer mb-1.5">
+                                    <input type="checkbox" id="to-anes-plan-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="text-xs font-bold text-slate-700">แผนการดูแลผู้ป่วย (ASA, Airway, Invasive line, Blood prep)</span>
+                                </label>
+                                <input type="text" id="to-anes-plan" oninput="syncState()" placeholder="ระบุแผนการดูแลทางวิสัญญี เช่น GA with ETT, A-line, เตรียม PRC 2 units..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                            </div>
+                        </div>
+
+                        <!-- ทีมพยาบาล แจ้ง -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                            <div class="font-heading font-bold text-sm text-sky-800 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+                                <span>ทีมพยาบาล แจ้ง (Nursing Team)</span>
+                            </div>
+                            <label class="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                                <input type="checkbox" id="to-nurse-sterile" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <span class="text-sm font-semibold text-slate-800">Scrub N. ยืนยันอุปกรณ์ sterile ทุกชิ้น พร้อมใช้</span>
+                            </label>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <label class="flex items-center gap-2 cursor-pointer mb-1.5">
+                                    <input type="checkbox" id="to-nurse-special-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="text-xs font-bold text-slate-700">สิ่งที่ต้องการให้ทีมดูแลเป็นพิเศษ</span>
+                                </label>
+                                <input type="text" id="to-nurse-special" oninput="syncState()" placeholder="ระบุเครื่องมือพิเศษ / เครื่องจี้ / C-arm / การดูแลเฉพาะ..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-between items-center">
+                    <button onclick="switchTab('signin')" class="text-slate-600 hover:text-slate-900 font-heading font-medium text-sm px-4 py-2 rounded-xl border border-slate-300 bg-white transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> ย้อนกลับ: Sign in
+                    </button>
+                    <button onclick="switchTab('signout')" class="bg-chula-900 hover:bg-chula-800 text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow flex items-center gap-2 transition cursor-pointer">
+                        <span>ถัดไป: Sign out (ก่อนออกจากห้องผ่าตัด)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: SIGN OUT ==================== -->
+        <section id="panel-signout" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-chula-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-lg">Sign out (ก่อนผู้ป่วยออกจากห้องผ่าตัด)</h2>
+                        <p class="text-xs text-sky-200">ตรวจสอบการนับเครื่องมือ/ผ้าซับ/เข็ม การส่งสิ่งส่งตรวจ (Specimen) และสรุปปัญหาเพื่อส่งต่อการดูแล</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-tealmed-600/30 border border-tealmed-400/40 text-teal-100 text-xs font-semibold">
+                        Scrub N. ตรวจเช็ค & แจ้งทีม
+                    </span>
+                </div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Column (7 cols): Scrub N. ตรวจเช็ค & แจ้งทีม -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-kit-medical text-tealmed-600"></i>
+                            <span>ส่วนที่ 1: Scrub N. ตรวจเช็ค & แจ้งทีม</span>
+                        </div>
+
+                        <!-- 3.1 การนับเครื่องมือ, อุปกรณ์, ผ้าซับ และเข็ม ครบถ้วน -->
+                        <div id="count-box" class="p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="so-count-check" onchange="syncState()" class="mt-0.5 w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <div>
+                                    <div class="font-semibold text-slate-800 text-sm sm:text-base">การนับเครื่องมือ, อุปกรณ์, ผ้าซับ และเข็ม ครบถ้วน</div>
+                                    <div class="text-xs text-slate-500">Instrument, Sponge, and Needle Count</div>
+                                </div>
+                            </label>
+                            <div class="flex gap-2 pl-8 sm:pl-0 shrink-0">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="so-count" value="ครบ" onchange="syncState()" class="sr-only pill-radio-safe">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm">ครบ</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="so-count" value="ไม่ครบ" onchange="syncState()" class="sr-only pill-radio-danger">
+                                    <span class="inline-block px-4 py-1.5 rounded-xl border border-slate-300 text-sm">ไม่ครบ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3.2 หัตถการ / การผ่าตัดที่ทำ -->
+                        <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" id="so-actual-proc-check" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                    <span class="font-semibold text-slate-800 text-sm sm:text-base">หัตถการ / การผ่าตัดที่ทำจริง</span>
+                                </label>
+                                <button type="button" onclick="copyPlannedProcedure()" class="text-xs font-semibold text-chula-700 hover:text-chula-900 bg-chula-50 hover:bg-chula-100 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                                    <i class="fa-solid fa-copy mr-1"></i> คัดลอกจากแผน Sign in
+                                </button>
+                            </div>
+                            <div class="pl-8">
+                                <input type="text" id="so-actual-proc" oninput="syncState()" placeholder="ระบุชื่อหัตถการที่ทำจริง..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-chula-700 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 3.3 ชนิดของ specimen, จำนวนที่ส่ง (1 - 6) -->
+                        <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="so-specimen-check" onchange="syncState()" class="w-5 h-5 rounded text-chula-900 cursor-pointer">
+                                <div>
+                                    <span class="font-semibold text-slate-800 text-sm sm:text-base">ชนิดของ specimen, จำนวนที่ส่ง</span>
+                                    <span class="text-xs text-slate-500 ml-2">(ระบุชื่อชิ้นเนื้อ/จำนวน และเลือกน้ำยา/วิธีส่งตรวจ)</span>
+                                </div>
+                            </label>
+
+                            <div class="space-y-2 pt-1" id="specimen-rows-container">
+                                <!-- Generated cleanly by JS for rows 1 to 6 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (5 cols): ร่วมกันแจ้งปัญหาที่ต้องการดูแลต่อ -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-2 text-chula-900 font-heading font-bold text-base border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-hand-holding-medical text-amber-600"></i>
+                            <span>ส่วนที่ 2: ร่วมกันแจ้งปัญหาที่ต้องการดูแลต่อ</span>
+                        </div>
+
+                        <!-- Fluid & Gas Balance Box -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-chula-50/60 space-y-3">
+                            <div class="font-heading font-bold text-xs uppercase tracking-wider text-chula-900">
+                                บันทึกปริมาณสารน้ำ เสียเลือด และแก๊ส
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="block text-xs font-bold text-red-700 mb-1">EBL (เสียเลือดจริง)</label>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" id="so-ebl" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-right outline-none focus:ring-2 focus:ring-red-500">
+                                        <span class="text-xs font-semibold text-slate-500">ml.</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Ascites fluid</label>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" id="so-ascites" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-semibold text-right outline-none">
+                                        <span class="text-xs font-semibold text-slate-500">ml.</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Irrigate fluid</label>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" id="so-irrigate" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-semibold text-right outline-none">
+                                        <span class="text-xs font-semibold text-slate-500">ml.</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Total Gas</label>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" step="0.1" id="so-gas" oninput="syncState()" placeholder="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-semibold text-right outline-none">
+                                        <span class="text-xs font-semibold text-slate-500">L</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ปัญหาที่ต้องการดูแลต่อ: ทีมผ่าตัด -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="so-post-surg-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="font-bold text-sm text-slate-800">ทีมผ่าตัด</span>
+                                </label>
+                                <div class="flex gap-1.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-surg" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">ไม่มี</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-surg" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">มี (ระบุ)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="text" id="so-post-surg-detail" oninput="syncState()" placeholder="ระบุปัญหา/คำสั่งดูแลต่อจากทีมผ่าตัด (เช่น JP drain, งดน้ำงดอาหาร)..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm outline-none">
+                        </div>
+
+                        <!-- ปัญหาที่ต้องการดูแลต่อ: ทีมวิสัญญี -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="so-post-anes-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="font-bold text-sm text-slate-800">ทีมวิสัญญี</span>
+                                </label>
+                                <div class="flex gap-1.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-anes" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">ไม่มี</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-anes" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">มี (ระบุ)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="text" id="so-post-anes-detail" oninput="syncState()" placeholder="ระบุปัญหา/แผนดูแลต่อจากทีมวิสัญญี (เช่น PCA, O2 mask, Monitor BP)..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm outline-none">
+                        </div>
+
+                        <!-- ปัญหาที่ต้องการดูแลต่อ: ทีมพยาบาล -->
+                        <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2.5 cursor-pointer">
+                                    <input type="checkbox" id="so-post-nurse-check" onchange="syncState()" class="w-4 h-4 rounded text-chula-900 cursor-pointer">
+                                    <span class="font-bold text-sm text-slate-800">ทีมพยาบาล</span>
+                                </label>
+                                <div class="flex gap-1.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-nurse" value="ไม่มี" onchange="syncState()" class="sr-only pill-radio-safe">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">ไม่มี</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="so-post-nurse" value="มี" onchange="syncState()" class="sr-only pill-radio-danger">
+                                        <span class="inline-block px-3 py-1 rounded-lg border border-slate-300 text-xs">มี (ระบุ)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="text" id="so-post-nurse-detail" oninput="syncState()" placeholder="ระบุการดูแลต่อเนื่องทางการพยาบาล (เช่น แผลผ่าตัด, สายสวนปัสสาวะ)..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-between items-center">
+                    <button onclick="switchTab('timeout')" class="text-slate-600 hover:text-slate-900 font-heading font-medium text-sm px-4 py-2 rounded-xl border border-slate-300 bg-white transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> ย้อนกลับ: Time out
+                    </button>
+                    <button onclick="switchTab('ai'); runAIRiskAnalysis();" class="bg-tealmed-600 hover:bg-tealmed-700 text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>วิเคราะห์ความเสี่ยงด้วย AI & สรุปรายงาน</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: AI RISK ANALYSIS & REPORT ==================== -->
+        <section id="panel-ai" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-chula-900 to-tealmed-700 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-heading font-bold text-lg">AI Clinical Risk Analyzer & SBAR Handover</h2>
+                            <p class="text-xs text-sky-100">ประมวลผลความเสี่ยงทางคลินิกข้ามขั้นตอน (Cross-Phase Verification) และสร้างบันทึกส่งต่อผู้ป่วยอัตโนมัติ</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="runAIRiskAnalysis()" id="btn-run-ai" class="bg-amber-400 hover:bg-amber-300 text-chula-950 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>ประมวลผล AI ใหม่</span>
+                        </button>
+                        <button onclick="copyHandoverText()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-clipboard"></i>
+                            <span>คัดลอกสรุปส่งต่อ (SBAR)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Deterministic Safety Audit Matrix -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <h3 class="font-heading font-bold text-base text-chula-900 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-tealmed-600"></i>
+                            <span>ผลการตรวจสอบเกณฑ์ความปลอดภัย (Rule Engine)</span>
+                        </h3>
+                        <div id="rule-audit-list" class="space-y-2.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: AI Generated Clinical Summary & SBAR -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-heading font-bold text-base text-chula-900 flex items-center gap-2">
+                                <i class="fa-solid fa-file-medical text-chula-700"></i>
+                                <span>รายงานวิเคราะห์ความเสี่ยงและสรุปส่งต่อ (PACU / Ward)</span>
+                            </h3>
+                            <span id="ai-engine-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-tealmed-50 text-tealmed-700 border border-tealmed-600/30">
+                                Ready
+                            </span>
+                        </div>
+
+                        <div id="ai-loading" class="hidden p-8 rounded-2xl border border-slate-200 bg-slate-50 text-center space-y-3">
+                            <div class="inline-block w-8 h-8 border-4 border-chula-900 border-t-transparent rounded-full animate-spin"></div>
+                            <div class="text-sm font-semibold text-chula-900">AI กำลังวิเคราะห์ข้อมูลจาก Sign in, Time out และ Sign out...</div>
+                        </div>
+
+                        <div id="ai-output-card" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 space-y-4 text-sm leading-relaxed text-slate-800 whitespace-pre-line font-sans">
+                            กดปุ่ม "ประมวลผล AI ใหม่" เพื่อวิเคราะห์ความเสี่ยงและสร้างสรุปส่งต่อผู้ป่วย
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== OFFICIAL PRINT LAYOUT (FM-ORU-005-01) ==================== -->
+    <div class="hidden print-sheet">
+        <div class="border-2 border-black p-3">
+            <!-- Print Header -->
+            <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <div class="font-bold text-sm">โรงพยาบาลจุฬาภรณ์</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-lg font-bold">CCC Surgical safety checklist</div>
+                </div>
+                <div class="text-right text-[9pt]">
+                    <div>มีผลบังคับใช้ (25/07/2567) : FM-ORU-005-01</div>
+                </div>
+            </div>
+
+            <!-- 3-Column Official Grid -->
+            <div class="grid grid-cols-3 gap-2 text-[8.5pt] leading-snug">
+                <!-- Col 1: Sign in -->
+                <div class="border border-black p-2 space-y-1.5">
+                    <div class="font-bold text-center border-b border-black pb-1 bg-gray-100">Sign in (ก่อนการให้ยาระงับความรู้สึก)</div>
+                    <div class="font-bold underline">OR N.+Anes ตรวจเช็คร่วมกัน</div>
+                    <div id="print-signin-1" class="space-y-1"></div>
+                    <div class="border-t border-black pt-1.5 mt-1.5 space-y-1" id="print-signin-2"></div>
+                </div>
+
+                <!-- Col 2: Time out -->
+                <div class="border border-black p-2 flex flex-col justify-between">
+                    <div class="space-y-1.5">
+                        <div class="font-bold text-center border-b border-black pb-1 bg-gray-100">Time out (ก่อนลงมีดผ่าตัด)</div>
+                        <div class="font-bold underline">Cir N. ตรวจเช็ค</div>
+                        <div id="print-timeout-1" class="space-y-1"></div>
+                        <div class="border-t border-black pt-1.5 mt-1.5 space-y-1" id="print-timeout-2"></div>
+                    </div>
+                    <!-- Patient Sticker Box at Bottom Center just like paper form -->
+                    <div class="mt-3 border-2 border-black rounded-xl p-2 text-center bg-gray-50">
+                        <div class="text-[7.5pt] text-gray-500">สติ๊กเกอร์ชื่อคนไข้</div>
+                        <div id="print-sticker-box" class="font-bold text-[9.5pt] mt-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- Col 3: Sign out -->
+                <div class="border border-black p-2 space-y-1.5">
+                    <div class="font-bold text-center border-b border-black pb-1 bg-gray-100">Sign out (ก่อนผู้ป่วยออกจากห้องผ่าตัด)</div>
+                    <div class="font-bold underline">Scrub N. ตรวจเช็ค&แจ้งทีม</div>
+                    <div id="print-signout-1" class="space-y-1"></div>
+                    <div class="border-t border-black pt-1.5 mt-1.5 space-y-1" id="print-signout-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Set default date to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('pt-date').value = today;
+            buildSpecimenRows();
+            updateClock();
+            setInterval(updateClock, 1000);
+            syncState();
+        });
+
+        // Live Thai Date & Clock
+        function updateClock() {
+            const now = new Date();
+            const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+            const d = now.getDate();
+            const m = thaiMonths[now.getMonth()];
+            const y = now.getFullYear() + 543;
+            document.getElementById('live-date').textContent = `${d} ${m} ${y}`;
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('th-TH', { hour12: false }) + ' น.';
+        }
+
+        // Build 6 Specimen Rows matching FM-ORU-005-01
+        function buildSpecimenRows() {
+            const container = document.getElementById('specimen-rows-container');
+            let html = '';
+            for (let i = 1; i <= 6; i++) {
+                html += `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex items-center gap-2 flex-1">
+                        <span class="w-6 h-6 rounded-full bg-chula-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${i}</span>
+                        <input type="text" id="spec-name-${i}" oninput="syncState()" placeholder="ชนิด specimen / จำนวน..." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-chula-700">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0 shrink-0 text-xs font-semibold text-slate-700">
+                        <label class="flex items-center gap-1 cursor-pointer bg-white px-2 py-1 rounded border border-slate-200">
+                            <input type="checkbox" id="spec-formalin-${i}" onchange="syncState()" class="rounded text-chula-900"> Formalin
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer bg-white px-2 py-1 rounded border border-slate-200">
+                            <input type="checkbox" id="spec-alc-${i}" onchange="syncState()" class="rounded text-chula-900"> Alc.
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer bg-white px-2 py-1 rounded border border-slate-200">
+                            <input type="checkbox" id="spec-fs-${i}" onchange="syncState()" class="rounded text-chula-900"> F/S
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer bg-white px-2 py-1 rounded border border-slate-200">
+                            <input type="checkbox" id="spec-cs-${i}" onchange="syncState()" class="rounded text-chula-900"> C/S
+                        </label>
+                    </div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            const tabs = ['signin', 'timeout', 'signout', 'ai'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+            if (tabName === 'ai') {
+                renderRuleAudit();
+            }
+        }
+
+        // Helper: Get Selected Radio Value
+        function getRadio(name) {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? el.value : '';
+        }
+
+        // Helper: Set Radio Value
+        function setRadio(name, val) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
+                el.checked = (el.value === val);
+            });
+        }
+
+        // Auto-calculate Next Antibiotic Dose Time
+        function calculateNextDose() {
+            const timeStr = document.getElementById('si-abx-time').value;
+            const qHrs = parseInt(document.getElementById('si-abx-q-hrs').value, 10);
+            if (timeStr && !isNaN(qHrs) && qHrs > 0) {
+                const [hh, mm] = timeStr.split(':').map(Number);
+                const nextHour = (hh + qHrs) % 24;
+                const formatted = `${String(nextHour).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+                document.getElementById('si-abx-next-dose').value = formatted;
+            }
+        }
+
+        // Copy Planned Procedure from Sign In to Sign Out
+        function copyPlannedProcedure() {
+            const planned = document.getElementById('si-procedure-name').value;
+            if (!planned) {
+                showToast('ยังไม่ได้ระบุแผนการผ่าตัดในหน้า Sign in', 'warning');
+                return;
+            }
+            document.getElementById('so-actual-proc').value = planned;
+            document.getElementById('so-actual-proc-check').checked = true;
+            syncState();
+            showToast('คัดลอกชื่อหัตถการเรียบร้อยแล้ว', 'success');
+        }
+
+        // Collect Complete Structured State
+        function collectFormData() {
+            const specimens = [];
+            for (let i = 1; i <= 6; i++) {
+                const name = document.getElementById(`spec-name-${i}`).value.trim();
+                const media = [];
+                if (document.getElementById(`spec-formalin-${i}`).checked) media.push('Formalin');
+                if (document.getElementById(`spec-alc-${i}`).checked) media.push('Alc.');
+                if (document.getElementById(`spec-fs-${i}`).checked) media.push('F/S');
+                if (document.getElementById(`spec-cs-${i}`).checked) media.push('C/S');
+                if (name || media.length > 0) {
+                    specimens.push({ index: i, name: name || '(ไม่ระบุชื่อ)', media });
+                }
+            }
+
+            return {
+                patient: {
+                    hn: document.getElementById('pt-hn').value.trim(),
+                    name: document.getElementById('pt-name').value.trim(),
+                    ageGender: document.getElementById('pt-age').value.trim(),
+                    orRoom: document.getElementById('pt-or').value.trim(),
+                    date: document.getElementById('pt-date').value
+                },
+                signin: {
+                    patientId: document.getElementById('si-patient-id').checked,
+                    consentMatch: document.getElementById('si-consent-match').checked,
+                    procedureName: document.getElementById('si-procedure-name').value.trim(),
+                    siteMarkCheck: document.getElementById('si-site-mark-check').checked,
+                    siteMark: getRadio('si-site-mark'),
+                    allergyCheck: document.getElementById('si-allergy-check').checked,
+                    allergy: getRadio('si-allergy'),
+                    allergyDetail: document.getElementById('si-allergy-detail').value.trim(),
+                    positionCheck: document.getElementById('si-position-check').checked,
+                    positionDetail: document.getElementById('si-position-detail').value.trim(),
+                    bloodLossCheck: document.getElementById('si-bloodloss-check').checked,
+                    bloodLoss: getRadio('si-bloodloss'),
+                    hypothermiaCheck: document.getElementById('si-hypothermia-check').checked,
+                    hypothermia: getRadio('si-hypothermia'),
+                    vteCheck: document.getElementById('si-vte-check').checked,
+                    vte: getRadio('si-vte'),
+                    abxCheck: document.getElementById('si-abx-check').checked,
+                    abx: getRadio('si-abx'),
+                    abxName: document.getElementById('si-abx-name').value.trim(),
+                    abxTime: document.getElementById('si-abx-time').value,
+                    abxGiver1: document.getElementById('si-abx-giver1').value.trim(),
+                    abxGiver2: document.getElementById('si-abx-giver2').value.trim(),
+                    abxComp: getRadio('si-abx-comp'),
+                    abxCompDetail: document.getElementById('si-abx-comp-detail').value.trim(),
+                    abxSchedCheck: document.getElementById('si-abx-scheduled-check').checked,
+                    abxSchedName: document.getElementById('si-abx-sched-name').value.trim(),
+                    abxQHrs: document.getElementById('si-abx-q-hrs').value,
+                    abxNextDose: document.getElementById('si-abx-next-dose').value
+                },
+                timeout: {
+                    teamIntro: document.getElementById('to-team-intro').checked,
+                    cirAnnounce: document.getElementById('to-cir-announce').checked,
+                    abxConfirmCheck: document.getElementById('to-abx-confirm-check').checked,
+                    abxConfirm: getRadio('to-abx-confirm'),
+                    surgEblCheck: document.getElementById('to-surg-ebl-check').checked,
+                    surgEbl: document.getElementById('to-surg-ebl').value,
+                    surgDurCheck: document.getElementById('to-surg-dur-check').checked,
+                    surgDur: document.getElementById('to-surg-dur').value,
+                    surgSpecialCheck: document.getElementById('to-surg-special-check').checked,
+                    surgSpecial: document.getElementById('to-surg-special').value.trim(),
+                    anesPlanCheck: document.getElementById('to-anes-plan-check').checked,
+                    anesPlan: document.getElementById('to-anes-plan').value.trim(),
+                    nurseSterile: document.getElementById('to-nurse-sterile').checked,
+                    nurseSpecialCheck: document.getElementById('to-nurse-special-check').checked,
+                    nurseSpecial: document.getElementById('to-nurse-special').value.trim()
+                },
+                signout: {
+                    countCheck: document.getElementById('so-count-check').checked,
+                    countStatus: getRadio('so-count'),
+                    actualProcCheck: document.getElementById('so-actual-proc-check').checked,
+                    actualProc: document.getElementById('so-actual-proc').value.trim(),
+                    specimenCheck: document.getElementById('so-specimen-check').checked,
+                    specimens,
+                    ebl: document.getElementById('so-ebl').value,
+                    ascites: document.getElementById('so-ascites').value,
+                    irrigate: document.getElementById('so-irrigate').value,
+                    gas: document.getElementById('so-gas').value,
+                    postSurgCheck: document.getElementById('so-post-surg-check').checked,
+                    postSurg: getRadio('so-post-surg'),
+                    postSurgDetail: document.getElementById('so-post-surg-detail').value.trim(),
+                    postAnesCheck: document.getElementById('so-post-anes-check').checked,
+                    postAnes: getRadio('so-post-anes'),
+                    postAnesDetail: document.getElementById('so-post-anes-detail').value.trim(),
+                    postNurseCheck: document.getElementById('so-post-nurse-check').checked,
+                    postNurse: getRadio('so-post-nurse'),
+                    postNurseDetail: document.getElementById('so-post-nurse-detail').value.trim()
+                }
+            };
+        }
+
+        // Synchronize UI, Progress, Live References & Smart Guardrail Banners
+        function syncState() {
+            const data = collectFormData();
+
+            // 1. Toggle Allergy Detail Input
+            const allergyWrap = document.getElementById('si-allergy-detail-wrap');
+            const allergyBox = document.getElementById('allergy-box');
+            if (data.signin.allergy === 'มี') {
+                allergyWrap.classList.remove('hidden');
+                allergyBox.classList.add('border-red-400', 'bg-red-50/40');
+            } else {
+                allergyWrap.classList.add('hidden');
+                allergyBox.classList.remove('border-red-400', 'bg-red-50/40');
+            }
+
+            // 2. Highlight Count Box if "ไม่ครบ"
+            const countBox = document.getElementById('count-box');
+            if (data.signout.countStatus === 'ไม่ครบ') {
+                countBox.classList.add('border-red-500', 'bg-red-50');
+            } else {
+                countBox.classList.remove('border-red-500', 'bg-red-50');
+            }
+
+            // 3. Update Live Reference in Time Out Tab
+            document.getElementById('ref-to-patient').textContent = data.patient.name ? `${data.patient.name} (HN: ${data.patient.hn || '-'})` : 'ยังไม่ระบุ';
+            document.getElementById('ref-to-proc').textContent = data.signin.procedureName || 'ยังไม่ระบุ';
+            document.getElementById('ref-to-mark').textContent = `Mark: ${data.signin.siteMark || '-'}`;
+            document.getElementById('ref-to-pos').textContent = data.signin.positionDetail || 'ยังไม่ระบุ';
+
+            // 4. Antibiotic Cross-check Hint in Time Out
+            const abxHint = document.getElementById('to-abx-crosscheck-hint');
+            if (data.signin.abx === 'มี') {
+                abxHint.innerHTML = `<span class="text-tealmed-700 font-semibold"><i class="fa-solid fa-circle-check"></i> Sign in บันทึกว่าให้ยาแล้ว (${data.signin.abxName || 'ไม่ระบุชื่อ'} เวลา ${data.signin.abxTime || '-'})</span>`;
+            } else if (data.signin.abx === 'ไม่มี') {
+                abxHint.innerHTML = `<span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-info"></i> Sign in ระบุว่า "ไม่มีการให้ยา"</span>`;
+            } else {
+                abxHint.textContent = '';
+            }
+
+            // 5. Calculate Progress Counts
+            const siChecks = [
+                data.signin.patientId, data.signin.consentMatch, data.signin.siteMarkCheck,
+                data.signin.allergyCheck, data.signin.positionCheck, data.signin.bloodLossCheck,
+                data.signin.hypothermiaCheck, data.signin.vteCheck, data.signin.abxCheck
+            ];
+            const toChecks = [
+                data.timeout.teamIntro, data.timeout.cirAnnounce, data.timeout.abxConfirmCheck,
+                data.timeout.surgEblCheck, data.timeout.surgDurCheck, data.timeout.surgSpecialCheck,
+                data.timeout.anesPlanCheck, data.timeout.nurseSterile, data.timeout.nurseSpecialCheck
+            ];
+            const soChecks = [
+                data.signout.countCheck, data.signout.actualProcCheck, data.signout.specimenCheck,
+                data.signout.postSurgCheck, data.signout.postAnesCheck, data.signout.postNurseCheck
+            ];
+
+            const siDone = siChecks.filter(Boolean).length;
+            const toDone = toChecks.filter(Boolean).length;
+            const soDone = soChecks.filter(Boolean).length;
+            const totalDone = siDone + toDone + soDone;
+            const totalItems = siChecks.length + toChecks.length + soChecks.length; // 24
+            const pct = Math.round((totalDone / totalItems) * 100);
+
+            document.getElementById('badge-signin').textContent = `${siDone}/${siChecks.length}`;
+            document.getElementById('badge-timeout').textContent = `${toDone}/${toChecks.length}`;
+            document.getElementById('badge-signout').textContent = `${soDone}/${soChecks.length}`;
+            document.getElementById('progress-text').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            // 6. Real-Time Smart Guardrail Alerts Banner
+            updateSmartAlertsBanner(data);
+        }
+
+        function updateSmartAlertsBanner(data) {
+            const bar = document.getElementById('smart-alerts-bar');
+            const alerts = [];
+
+            if (data.signin.allergy === 'มี') {
+                alerts.push({
+                    level: 'danger',
+                    icon: 'fa-triangle-exclamation',
+                    text: `แจ้งเตือนแพ้ยา/อาหาร: ${data.signin.allergyDetail || 'กรุณาระบุรายละเอียดการแพ้ในหน้า Sign in!'}`
+                });
+            }
+            if (data.signout.countStatus === 'ไม่ครบ') {
+                alerts.push({
+                    level: 'danger',
+                    icon: 'fa-ban',
+                    text: 'วิกฤตความปลอดภัย: การนับเครื่องมือ/ผ้าซับ/เข็ม "ไม่ครบ" — ห้ามเคลื่อนย้ายผู้ป่วยออกจากห้องผ่าตัดจนกว่าจะตรวจสอบและเอกซเรย์ตามแนวทาง!'
+                });
+            }
+            if (data.signin.abx === 'มี' && data.timeout.abxConfirm === 'ไม่ใช่') {
+                alerts.push({
+                    level: 'warning',
+                    icon: 'fa-shuffle',
+                    text: 'ข้อมูลไม่สอดคล้องกัน: หน้า Sign in ระบุว่าให้ Antibiotic แล้ว แต่ Time out เลือก "ไม่ใช่" กรุณาตรวจสอบซ้ำ'
+                });
+            }
+            if (data.signin.bloodLoss === 'มี' || (Number(data.signout.ebl) >= 500)) {
+                alerts.push({
+                    level: 'warning',
+                    icon: 'fa-droplet',
+                    text: `เฝ้าระวังการเสียเลือด: ${data.signin.bloodLoss === 'มี' ? 'ประเมินเสี่ยงเสียเลือด > 500 ml' : ''} ${Number(data.signout.ebl) >= 500 ? `(EBL จริง ${data.signout.ebl} ml)` : ''} — เตรียมสารน้ำ/เลือดและติดตาม Hemodynamic ใกล้ชิด`
+                });
+            }
+
+            if (alerts.length === 0) {
+                bar.classList.add('hidden');
+                bar.innerHTML = '';
+            } else {
+                bar.classList.remove('hidden');
+                bar.innerHTML = alerts.map(a => `
+                    <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl border font-medium text-xs sm:text-sm shadow-sm ${
+                        a.level === 'danger' 
+                        ? 'bg-red-600 text-white border-red-700' 
+                        : 'bg-amber-50 text-amber-900 border-amber-300'
+                    }">
+                        <i class="fa-solid ${a.icon} text-base shrink-0"></i>
+                        <span>${a.text}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Deterministic Rule Audit for AI Tab
+        function renderRuleAudit() {
+            const d = collectFormData();
+            const rules = [
+                {
+                    title: 'การระบุตัวตนและใบยินยอม (Patient ID & Consent)',
+                    ok: d.patient.hn && d.patient.name && d.signin.patientId && d.signin.consentMatch,
+                    detail: (d.patient.hn && d.signin.patientId) ? `ยืนยัน HN ${d.patient.hn} ตรงกับใบยินยอมผ่าตัด` : 'ข้อมูล HN หรือการติ๊กยืนยันยังไม่ครบถ้วน'
+                },
+                {
+                    title: 'ตำแหน่งผ่าตัด (Surgical Site Mark)',
+                    ok: d.signin.siteMarkCheck && Boolean(d.signin.siteMark),
+                    detail: d.signin.siteMark ? `ระบุตำแหน่ง: ${d.signin.siteMark}` : 'ยังไม่ได้เลือก Lt. / Rt. / No mark'
+                },
+                {
+                    title: 'ประวัติการแพ้ยา (Allergy Safety)',
+                    ok: d.signin.allergy === 'ไม่มี' || (d.signin.allergy === 'มี' && Boolean(d.signin.allergyDetail)),
+                    warn: d.signin.allergy === 'มี',
+                    detail: d.signin.allergy === 'มี' ? `แพ้: ${d.signin.allergyDetail || 'ยังไม่ระบุชื่อยา'}` : (d.signin.allergy === 'ไม่มี' ? 'ไม่มีประวัติการแพ้' : 'ยังไม่ประเมินประวัติการแพ้')
+                },
+                {
+                    title: 'การให้ยาต้านจุลชีพ (Antibiotic Prophylaxis)',
+                    ok: Boolean(d.signin.abx) && (d.signin.abx === 'ไม่มี' || Boolean(d.signin.abxName)),
+                    detail: d.signin.abx === 'มี' ? `${d.signin.abxName || 'ไม่ระบุชื่อยา'} เวลา ${d.signin.abxTime || '-'} น.` : (d.signin.abx === 'ไม่มี' ? 'ไม่ต้องให้ / ไม่ได้ให้' : 'ยังไม่บันทึกข้อมูลยา')
+                },
+                {
+                    title: 'การนับเครื่องมือ ผ้าซับ และเข็ม (Surgical Count)',
+                    ok: d.signout.countStatus === 'ครบ',
+                    danger: d.signout.countStatus === 'ไม่ครบ',
+                    detail: d.signout.countStatus ? `สถานะการนับ: ${d.signout.countStatus}` : 'ยังไม่บันทึกผลการนับใน Sign out'
+                },
+                {
+                    title: 'การจัดการสิ่งส่งตรวจ (Specimen Labelling)',
+                    ok: d.signout.specimenCheck,
+                    detail: d.signout.specimens.length > 0 ? `ส่งตรวจทั้งหมด ${d.signout.specimens.length} รายการ` : 'ไม่มีสิ่งส่งตรวจ / ยังไม่ติ๊กยืนยัน'
+                }
+            ];
+
+            const container = document.getElementById('rule-audit-list');
+            container.innerHTML = rules.map(r => {
+                let badgeClass = r.danger ? 'bg-red-100 text-red-700 border-red-200' :
+                                 r.warn ? 'bg-amber-100 text-amber-800 border-amber-200' :
+                                 r.ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                 'bg-slate-100 text-slate-600 border-slate-200';
+                let icon = r.danger ? 'fa-circle-xmark text-red-600' :
+                           r.warn ? 'fa-triangle-exclamation text-amber-600' :
+                           r.ok ? 'fa-circle-check text-emerald-600' :
+                           'fa-clock text-slate-400';
+                return `
+                <div class="p-3 rounded-xl border ${badgeClass} flex items-start gap-3">
+                    <i class="fa-solid ${icon} mt-0.5 text-base shrink-0"></i>
+                    <div>
+                        <div class="font-bold text-xs sm:text-sm">${r.title}</div>
+                        <div class="text-xs opacity-90 mt-0.5">${r.detail}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Generate Rich Deterministic Fallback SBAR & Clinical Risk Summary
+        function generateClinicalSummaryFallback(d) {
+            const risks = [];
+            if (d.signin.allergy === 'มี') risks.push(`- [ความเสี่ยงสูง] ผู้ป่วยมีประวัติแพ้: ${d.signin.allergyDetail || 'ไม่ระบุรายละเอียด'} ต้องติดป้ายเตือนและหลีกเลี่ยงยา/สารดังกล่าวอย่างเคร่งครัด`);
+            if (d.signin.bloodLoss === 'มี' || Number(d.signout.ebl) >= 500) risks.push(`- [เฝ้าระวังเสียเลือด] ประเมินเสี่ยงเสียเลือด > 500 ml / EBL จริง ${d.signout.ebl || 0} ml ควรติดตามสัญญาณชีพ ค่า Hct และสารน้ำต่อเนื่อง`);
+            if (d.signin.hypothermia === 'มี') risks.push(`- [เฝ้าระวังอุณหภูมิกายต่ำ] มีความเสี่ยง Hypothermia ควรให้ความอบอุ่นร่างกาย (Forced-air warming) ในห้องพักฟื้น (PACU)`);
+            if (d.signin.vte === 'มี') risks.push(`- [เฝ้าระวังลิ่มเลือดอุดตัน] มีความเสี่ยง Thromboembolism พิจารณาการทำ Mechanical/Pharmacological VTE prophylaxis ต่อเนื่อง`);
+            if (d.signout.countStatus === 'ไม่ครบ') risks.push(`- [วิกฤตความปลอดภัย] การนับเครื่องมือ/ผ้าซับ/เข็ม "ไม่ครบ" ต้องดำเนินการค้นหาและถ่ายภาพรังสีตามมาตรฐานโรงพยาบาลทันที`);
+            if (risks.length === 0) risks.push('- ไม่พบปัจจัยเสี่ยงวิกฤตเพิ่มเติม คงการเฝ้าระวังมาตรฐานหลังผ่าตัด');
+
+            const specSummary = d.signout.specimens.length > 0
+                ? d.signout.specimens.map(s => `  ${s.index}. ${s.name} [${s.media.join(', ') || 'ไม่ระบุน้ำยา'}]`).join('\n')
+                : '  - ไม่มีสิ่งส่งตรวจ';
+
+            return `📋 สรุปรายงานความปลอดภัยในการผ่าตัด (CCC Surgical Safety Summary)
+โรงพยาบาลจุฬาภรณ์ | แบบฟอร์ม FM-ORU-005-01
+
+1. ข้อมูลผู้ป่วย (S - Situation)
+• ชื่อ-สกุล: ${d.patient.name || '-'} | HN: ${d.patient.hn || '-'} | อายุ/เพศ: ${d.patient.ageGender || '-'}
+• ห้องผ่าตัด: ${d.patient.orRoom || '-'} | วันที่: ${d.patient.date || '-'}
+• หัตถการที่วางแผน: ${d.signin.procedureName || '-'} (ตำแหน่ง: ${d.signin.siteMark || '-'})
+• หัตถการที่ทำจริง: ${d.signout.actualProc || d.signin.procedureName || '-'}
+• ท่าในการผ่าตัด: ${d.signin.positionDetail || '-'}
+
+2. การประเมินความเสี่ยงทางคลินิก (B & A - Background & Assessment)
+${risks.join('\n')}
+• ยาต้านจุลชีพ (Antibiotic): ${d.signin.abx === 'มี' ? `ให้ ${d.signin.abxName || '-'} เวลา ${d.signin.abxTime || '-'} น.` : 'ไม่ได้ให้ใน 30 นาทีก่อนผ่าตัด'}${d.signin.abxNextDose ? ` (Next dose เวลา ${d.signin.abxNextDose} น.)` : ''}
+• การนับเครื่องมือ/ผ้าซับ/เข็ม: ${d.signout.countStatus || 'ยังไม่ระบุ'}
+
+3. สรุปสารน้ำและสิ่งส่งตรวจ (Fluid Balance & Specimens)
+• EBL: ${d.signout.ebl || 0} ml | Ascites: ${d.signout.ascites || 0} ml | Irrigate: ${d.signout.irrigate || 0} ml | Total Gas: ${d.signout.gas || 0} L
+• สิ่งส่งตรวจ (Specimens):
+${specSummary}
+
+4. ข้อแนะนำและปัญหาที่ต้องการดูแลต่อ (R - Recommendation / Handover)
+• ทีมผ่าตัด: ${d.signout.postSurg === 'มี' ? d.signout.postSurgDetail : 'ไม่มีปัญหาเฉพาะเพิ่มเติม'}
+• ทีมวิสัญญี: ${d.signout.postAnes === 'มี' ? d.signout.postAnesDetail : (d.timeout.anesPlan || 'ดูแลตามมาตรฐาน PACU')}
+• ทีมพยาบาล: ${d.signout.postNurse === 'มี' ? d.signout.postNurseDetail : 'เฝ้าระวังแผลผ่าตัดและสัญญาณชีพหลังผ่าตัด'}`;
+        }
+
+        // Run AI Risk Analysis (Gemini API with Deterministic Clinical Engine Fallback)
+        async function runAIRiskAnalysis() {
+            renderRuleAudit();
+            const d = collectFormData();
+            const loadingEl = document.getElementById('ai-loading');
+            const outputEl = document.getElementById('ai-output-card');
+            const badgeEl = document.getElementById('ai-engine-badge');
+
+            loadingEl.classList.remove('hidden');
+            outputEl.classList.add('hidden');
+
+            const apiKey = ""; // Runtime-provided API key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `คุณคือพยาบาลห้องผ่าตัดผู้เชี่ยวชาญด้านความปลอดภัยผู้ป่วย (Perioperative Patient Safety Specialist) ประจำโรงพยาบาลจุฬาภรณ์ 
+จงวิเคราะห์ข้อมูลจากแบบฟอร์ม CCC Surgical safety checklist (FM-ORU-005-01) ของผู้ป่วยรายนี้ แล้วสร้างรายงานสรุป 2 ส่วนเป็นภาษาไทยที่กระชับ ชัดเจน เหมาะสำหรับทีมสหสาขาวิชาชีพ:
+ส่วนที่ 1: การวิเคราะห์ความเสี่ยงสำคัญ (Key Perioperative Risk Alerts) ตรวจสอบความสอดคล้องระหว่าง Sign in, Time out และ Sign out เช่น ประวัติแพ้ยา ปริมาณเสียเลือด (EBL) ภาวะ Hypothermia/VTE เวลาให้ยา Antibiotic และความครบถ้วนของการนับเครื่องมือ
+ส่วนที่ 2: บันทึกส่งต่อผู้ป่วยแบบ SBAR (Post-Op Handover Note) สำหรับส่งต่อหอพักฟื้น (PACU) หรือหอผู้ป่วย`;
+
+            const userQuery = `ข้อมูล CCC Surgical safety checklist: ${JSON.stringify(d, null, 2)}`;
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const result = await response.json();
+                const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    outputEl.textContent = aiText;
+                    badgeEl.textContent = 'AI Gemini 3 Flash Verified';
+                } else {
+                    throw new Error('Empty AI response');
+                }
+            } catch (err) {
+                // Seamless fallback to Clinical Rule Engine Summary
+                outputEl.textContent = generateClinicalSummaryFallback(d);
+                badgeEl.textContent = 'Clinical Rule Engine';
+            } finally {
+                loadingEl.classList.add('hidden');
+                outputEl.classList.remove('hidden');
+            }
+        }
+
+        // Exponential Backoff Fetch Helper
+        async function fetchWithRetry(url, options, retries = 2, delay = 1000) {
+            for (let i = 0; i <= retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res;
+                } catch (e) {
+                    if (i === retries) throw e;
+                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // Copy Handover Text to Clipboard
+        function copyHandoverText() {
+            const text = document.getElementById('ai-output-card').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('คัดลอกรายงานสรุปส่งต่อ (SBAR) ลงคลิปบอร์ดแล้ว', 'success');
+        }
+
+        // Populate Official Print Layout (FM-ORU-005-01) & Trigger Print
+        function prepareAndPrint() {
+            const d = collectFormData();
+            const chk = (val) => val ? '☑' : '☐';
+
+            // Col 1: Sign in
+            document.getElementById('print-signin-1').innerHTML = `
+                <div>${chk(d.signin.patientId)} Patient identification (ชื่อ-สกุล, HN., ป้ายข้อมือ, แฟ้มข้อมูลผู้ป่วย, การผ่าตัด)</div>
+                <div>${chk(d.signin.consentMatch)} แผนการผ่าตัด ตรงกับใบยินยอมผ่าตัด<br>&nbsp;&nbsp;&nbsp;&nbsp;ระบุ: <u>${d.signin.procedureName || '........................................'}</u></div>
+                <div>${chk(d.signin.siteMarkCheck)} การ mark ตำแหน่งของการผ่าตัด<br>&nbsp;&nbsp;&nbsp;&nbsp;${chk(d.signin.siteMark === 'Lt.')} Lt. &nbsp; ${chk(d.signin.siteMark === 'Rt.')} Rt. &nbsp; ${chk(d.signin.siteMark === 'No mark')} No mark</div>
+                <div>${chk(d.signin.allergyCheck)} ประวัติการแพ้ &nbsp; ${chk(d.signin.allergy === 'ไม่มี')} ไม่มี &nbsp; ${chk(d.signin.allergy === 'มี')} มี ระบุ: <u>${d.signin.allergyDetail || '....................'}</u></div>
+                <div>${chk(d.signin.positionCheck)} การจัดท่าในการผ่าตัด ระบุ: <u>${d.signin.positionDetail || '..............................'}</u></div>
+            `;
+
+            document.getElementById('print-signin-2').innerHTML = `
+                <div>${chk(d.signin.bloodLossCheck)} ความเสี่ยงต่อการเสียเลือด &gt;500ml &nbsp; ${chk(d.signin.bloodLoss === 'มี')} มี / ${chk(d.signin.bloodLoss === 'ไม่มี')} ไม่มี</div>
+                <div>${chk(d.signin.hypothermiaCheck)} ความเสี่ยงต่อภาวะ hypothermia &nbsp; ${chk(d.signin.hypothermia === 'มี')} มี / ${chk(d.signin.hypothermia === 'ไม่มี')} ไม่มี</div>
+                <div>${chk(d.signin.vteCheck)} ความเสี่ยงต่อภาวะ thromboembolism &nbsp; ${chk(d.signin.vte === 'มี')} มี / ${chk(d.signin.vte === 'ไม่มี')} ไม่มี</div>
+                <div>${chk(d.signin.abxCheck)} มีการให้ Antibiotic Prophylaxis ใน 30 นาทีก่อนการผ่าตัด &nbsp; ${chk(d.signin.abx === 'มี')} มี / ${chk(d.signin.abx === 'ไม่มี')} ไม่มี</div>
+                <div>ชื่อยา: <u>${d.signin.abxName || '................................................'}</u></div>
+                <div>เวลา: <u>${d.signin.abxTime || '........'}</u> น. ผู้ให้: <u>${d.signin.abxGiver1 || '............'}</u> / <u>${d.signin.abxGiver2 || '............'}</u></div>
+                <div>ภาวะแทรกซ้อนหลังการให้ยา: ${chk(d.signin.abxComp === 'ไม่มี')} ไม่มี / ${chk(d.signin.abxComp === 'มี')} มี ระบุ: <u>${d.signin.abxCompDetail || '............'}</u></div>
+                <div>${chk(d.signin.abxSchedCheck)} หรือ / มีการให้ยา Antibiotic ตามเวลา</div>
+                <div>ชื่อยา: <u>${d.signin.abxSchedName || '................................................'}</u></div>
+                <div>q <u>${d.signin.abxQHrs || '......'}</u> hrs. Next dose เวลา <u>${d.signin.abxNextDose || '........'}</u> น.</div>
+            `;
+
+            // Col 2: Time out
+            document.getElementById('print-timeout-1').innerHTML = `
+                <div>${chk(d.timeout.teamIntro)} สมาชิกทีมผ่าตัด, ทีมวิสัญญี และทีมพยาบาล มีความพร้อมในการทำ time out ทุกคนในทีมการผ่าตัดขานชื่อ และหน้าที่ ของตนเอง</div>
+                <div>${chk(d.timeout.cirAnnounce)} Cir N. ขานชื่อผู้ป่วย การผ่าตัดที่วางแผนไว้ และท่าในการผ่าตัด</div>
+                <div>${chk(d.timeout.abxConfirmCheck)} มีการให้ Antibiotic prophylaxis ใน 30 นาที ก่อนการผ่าตัด หรือได้ยา Antibiotic ตามเวลา &nbsp; ${chk(d.timeout.abxConfirm === 'ใช่')} ใช่ / ${chk(d.timeout.abxConfirm === 'ไม่ใช่')} ไม่ใช่</div>
+            `;
+
+            document.getElementById('print-timeout-2').innerHTML = `
+                <div class="font-bold">แต่ละทีมแจ้งข้อมูลที่คาดการณ์ไว้</div>
+                <div class="font-semibold underline">ทีมผ่าตัด</div>
+                <div>${chk(d.timeout.surgEblCheck)} ปริมาณการเสียเลือด <u>${d.timeout.surgEbl || '..........'}</u> ml.</div>
+                <div>${chk(d.timeout.surgDurCheck)} ระยะเวลาการผ่าตัด <u>${d.timeout.surgDur || '..........'}</u> ชม.</div>
+                <div>${chk(d.timeout.surgSpecialCheck)} สิ่งที่ต้องการให้ทีมดูแลเป็นพิเศษ ระบุ: <u>${d.timeout.surgSpecial || '....................'}</u></div>
+                <div class="font-semibold underline pt-1">ทีมวิสัญญี แจ้ง</div>
+                <div>${chk(d.timeout.anesPlanCheck)} แผนการดูแลผู้ป่วย ระบุ: <u>${d.timeout.anesPlan || '..............................'}</u></div>
+                <div class="font-semibold underline pt-1">ทีมพยาบาล แจ้ง</div>
+                <div>${chk(d.timeout.nurseSterile)} Scrub N. อุปกรณ์ sterile ทุกชิ้น พร้อมใช้</div>
+                <div>${chk(d.timeout.nurseSpecialCheck)} สิ่งที่ต้องการให้ทีมดูแลเป็นพิเศษ ระบุ: <u>${d.timeout.nurseSpecial || '....................'}</u></div>
+            `;
+
+            document.getElementById('print-sticker-box').innerHTML = d.patient.name
+                ? `${d.patient.name} | HN: ${d.patient.hn || '-'}<br><span class="font-normal text-[8pt]">อายุ/เพศ: ${d.patient.ageGender || '-'} | ห้อง: ${d.patient.orRoom || '-'} | วันที่: ${d.patient.date || '-'}</span>`
+                : '..........................................................';
+
+            // Col 3: Sign out
+            let specRowsPrint = '';
+            for (let i = 1; i <= 6; i++) {
+                const name = document.getElementById(`spec-name-${i}`).value.trim();
+                const f = document.getElementById(`spec-formalin-${i}`).checked;
+                const a = document.getElementById(`spec-alc-${i}`).checked;
+                const fs = document.getElementById(`spec-fs-${i}`).checked;
+                const cs = document.getElementById(`spec-cs-${i}`).checked;
+                specRowsPrint += `<div>${i}. <u>${name || '......................'}</u> ${chk(f)}Formalin ${chk(a)}Alc. ${chk(fs)}F/S ${chk(cs)}C/S</div>`;
+            }
+
+            document.getElementById('print-signout-1').innerHTML = `
+                <div>${chk(d.signout.countCheck)} การนับเครื่องมือ, อุปกรณ์, ผ้าซับ และเข็ม ครบถ้วน &nbsp; ${chk(d.signout.countStatus === 'ครบ')} ครบ / ${chk(d.signout.countStatus === 'ไม่ครบ')} ไม่ครบ</div>
+                <div>${chk(d.signout.actualProcCheck)} หัตถการ / การผ่าตัดที่ทำ ระบุ: <u>${d.signout.actualProc || '..............................'}</u></div>
+                <div>${chk(d.signout.specimenCheck)} ชนิดของ specimen, จำนวนที่ส่ง</div>
+                <div class="space-y-0.5 text-[8pt]">${specRowsPrint}</div>
+            `;
+
+            document.getElementById('print-signout-2').innerHTML = `
+                <div class="font-bold">ทีมผ่าตัด, ทีมวิสัญญี และทีมพยาบาล ร่วมกันแจ้งปัญหาที่ต้องการดูแลต่อ</div>
+                <div>EBL = <u>${d.signout.ebl || '......'}</u> ml. &nbsp; Ascites fluid = <u>${d.signout.ascites || '......'}</u> ml.</div>
+                <div>Irrigate fluid = <u>${d.signout.irrigate || '......'}</u> ml. &nbsp; Total Gas = <u>${d.signout.gas || '......'}</u> L</div>
+                <div>${chk(d.signout.postSurgCheck)} ทีมผ่าตัด &nbsp; ${chk(d.signout.postSurg === 'ไม่มี')} ไม่มี / ${chk(d.signout.postSurg === 'มี')} มี ระบุ: <u>${d.signout.postSurgDetail || '....................'}</u></div>
+                <div>${chk(d.signout.postAnesCheck)} ทีมวิสัญญี &nbsp; ${chk(d.signout.postAnes === 'ไม่มี')} ไม่มี / ${chk(d.signout.postAnes === 'มี')} มี ระบุ: <u>${d.signout.postAnesDetail || '....................'}</u></div>
+                <div>${chk(d.signout.postNurseCheck)} ทีมพยาบาล &nbsp; ${chk(d.signout.postNurse === 'ไม่มี')} ไม่มี / ${chk(d.signout.postNurse === 'มี')} มี ระบุ: <u>${d.signout.postNurseDetail || '....................'}</u></div>
+            `;
+
+            window.print();
+        }
+
+        // Load Realistic Chulabhorn Hospital Demo Case
+        function loadDemoCase() {
+            document.getElementById('pt-hn').value = '69-042819';
+            document.getElementById('pt-name').value = 'นายสมเกียรติ วัฒนากูล';
+            document.getElementById('pt-age').value = '64 ปี / ชาย';
+            document.getElementById('pt-or').value = 'OR 2';
+
+            // Sign in
+            document.getElementById('si-patient-id').checked = true;
+            document.getElementById('si-consent-match').checked = true;
+            document.getElementById('si-procedure-name').value = 'Laparoscopic Right Hemicolectomy';
+            document.getElementById('si-site-mark-check').checked = true;
+            setRadio('si-site-mark', 'Rt.');
+            document.getElementById('si-allergy-check').checked = true;
+            setRadio('si-allergy', 'มี');
+            document.getElementById('si-allergy-detail').value = 'Penicillin (ผื่นลมพิษทั่วตัว)';
+            document.getElementById('si-position-check').checked = true;
+            document.getElementById('si-position-detail').value = 'Supine with Left Arm Tucked';
+
+            document.getElementById('si-bloodloss-check').checked = true;
+            setRadio('si-bloodloss', 'มี');
+            document.getElementById('si-hypothermia-check').checked = true;
+            setRadio('si-hypothermia', 'มี');
+            document.getElementById('si-vte-check').checked = true;
+            setRadio('si-vte', 'มี');
+
+            document.getElementById('si-abx-check').checked = true;
+            setRadio('si-abx', 'มี');
+            document.getElementById('si-abx-name').value = 'Cefuroxime 1.5 g + Metronidazole 500 mg IV';
+            document.getElementById('si-abx-time').value = '08:35';
+            document.getElementById('si-abx-giver1').value = 'พว.วิภาดา';
+            document.getElementById('si-abx-giver2').value = 'นพ.ธนากร';
+            setRadio('si-abx-comp', 'ไม่มี');
+            document.getElementById('si-abx-scheduled-check').checked = true;
+            document.getElementById('si-abx-sched-name').value = 'Cefuroxime 1.5 g IV';
+            document.getElementById('si-abx-q-hrs').value = '4';
+            calculateNextDose();
+
+            // Time out
+            document.getElementById('to-team-intro').checked = true;
+            document.getElementById('to-cir-announce').checked = true;
+            document.getElementById('to-abx-confirm-check').checked = true;
+            setRadio('to-abx-confirm', 'ใช่');
+            document.getElementById('to-surg-ebl-check').checked = true;
+            document.getElementById('to-surg-ebl').value = '600';
+            document.getElementById('to-surg-dur-check').checked = true;
+            document.getElementById('to-surg-dur').value = '3.5';
+            document.getElementById('to-surg-special-check').checked = true;
+            document.getElementById('to-surg-special').value = 'เตรียม Laparoscopic Stapler และ Energy device';
+            document.getElementById('to-anes-plan-check').checked = true;
+            document.getElementById('to-anes-plan').value = 'GA with ETT, Arterial line, เตรียม PRC 2 units, Bair Hugger';
+            document.getElementById('to-nurse-sterile').checked = true;
+            document.getElementById('to-nurse-special-check').checked = true;
+            document.getElementById('to-nurse-special').value = 'ชุดเครื่องมือ Laparoscopy + ชุดเปิดหน้าท้องสำรองพร้อมใช้';
+
+            // Sign out
+            document.getElementById('so-count-check').checked = true;
+            setRadio('so-count', 'ครบ');
+            document.getElementById('so-actual-proc-check').checked = true;
+            document.getElementById('so-actual-proc').value = 'Laparoscopic Right Hemicolectomy';
+            document.getElementById('so-specimen-check').checked = true;
+            document.getElementById('spec-name-1').value = 'Right colon with tumor (1 ชิ้น)';
+            document.getElementById('spec-formalin-1').checked = true;
+            document.getElementById('spec-name-2').value = 'Pericolic lymph nodes (1 ขวด)';
+            document.getElementById('spec-formalin-2').checked = true;
+
+            document.getElementById('so-ebl').value = '550';
+            document.getElementById('so-ascites').value = '50';
+            document.getElementById('so-irrigate').value = '1000';
+            document.getElementById('so-gas').value = '18.5';
+
+            document.getElementById('so-post-surg-check').checked = true;
+            setRadio('so-post-surg', 'มี');
+            document.getElementById('so-post-surg-detail').value = 'มีสาย JP drain บริเวณ Right paracolic gutter, NPO และเจาะ CBC หลังผ่าตัด 4 ชม.';
+            document.getElementById('so-post-anes-check').checked = true;
+            setRadio('so-post-anes', 'มี');
+            document.getElementById('so-post-anes-detail').value = 'ให้ Morphine PCA, ให้ความอบอุ่นต่อเนื่องใน PACU และติดตาม BP/Urine output';
+            document.getElementById('so-post-nurse-check').checked = true;
+            setRadio('so-post-nurse', 'มี');
+            document.getElementById('so-post-nurse-detail').value = 'เฝ้าระวังเลือดซึมแผลผ่าตัดและบันทึกปริมาณ JP drain ทุก 2 ชม.';
+
+            syncState();
+            showToast('โหลดข้อมูลเคสตัวอย่าง (Laparoscopic Right Hemicolectomy) สำเร็จ!', 'success');
+        }
+
+        // Reset Modal Controls
+        function openResetModal() {
+            const m = document.getElementById('reset-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeResetModal() {
+            const m = document.getElementById('reset-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function executeReset() {
+            document.querySelectorAll('input[type="text"], input[type="number"], input[type="time"]').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(el => el.checked = false);
+            document.getElementById('pt-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('ai-output-card').textContent = 'กดปุ่ม "ประมวลผล AI ใหม่" เพื่อวิเคราะห์ความเสี่ยงและสร้างสรุปส่งต่อผู้ป่วย';
+            closeResetModal();
+            syncState();
+            switchTab('signin');
+            showToast('ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว', 'info');
+        }
+
+        // Custom Toast Message Box (No alert)
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-tealmed-700 text-white border-tealmed-600',
+                warning: 'bg-amber-500 text-chula-950 border-amber-400',
+                info: 'bg-chula-900 text-white border-chula-700'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all transform translate-y-0 ${colors[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
